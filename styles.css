@@ -1,0 +1,394 @@
+:root {
+    --azul: #1f4e79;
+    --azul-oscuro: #163a5a;
+    --fondo: #f4f6f8;
+    --borde: #d6dde4;
+    --texto: #000000;
+    --amarillo: #f0b429;
+    --celeste: #2e86c1;
+    --rojo: #d64545;
+    --fuente: "Nunito", "Segoe UI", Arial, sans-serif;
+    --tam-texto: 1.2rem;   
+}
+
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--fuente);
+    font-size: var(--tam-texto);
+    line-height: 1.65;
+    color: var(--texto);
+    background: var(--fondo);    
+}
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+
+
+
+ background-image: url('/static/imagenes/tyuo.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.20;
+    z-index: -1;
+    pointer-events: none;
+    }
+
+
+h1, h2, h3, h4 {
+    font-family: var(--fuente);
+    color: var(--azul-oscuro);
+    margin: 0;
+}
+
+a:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+
+
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 0.8rem clamp(1rem, 4vw, 3rem);
+     background: var(--azul-oscuro);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+
+.logo {
+    margin: 0;
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+}
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.menu a {
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    color: #cfe3e8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.menu a:hover {
+    background: rgb(206, 173, 9);
+    color: var(--blanco);
+}
+
+.menu a[aria-current="page"] {
+    background: var(--aviso);
+    color: var(--tinta);
+}
+
+.menu a.activo {
+    background-color: #176b87;
+    color: #ffffff;
+    box-shadow: inset 0 -3px 0 #55d6be;
+}
+
+
+
+.portada {
+    position: relative;
+    overflow: hidden;
+    padding: 4.5rem 1.5rem;
+    text-align: center;
+    color: #fff;
+    background: var(--azul);
+}
+.portada{
+    background-image: url('/static/imagenes/tyuo.jpeg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+     background-color: rgba(0, 0, 0, 0.4);
+background-blend-mode: darken;
+
+}
+
+
+.portada-texto { position: relative; z-index: 1; }
+
+.portada h1 {
+    color: #fff;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-weight: 800;
+}
+
+.portada p {
+    margin: 0.8rem auto 1.6rem;
+    max-width: 34rem;
+    font-size: var(--tam-texto);
+}
+
+.boton {
+    font-size: var(--tam-texto);
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    border-radius: 4px;
+    background: var(--amarillo);
+    color: var(--azul-oscuro);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.boton:hover { background: #ffc94d; }
+
+.emojis-flotantes { position: absolute; inset: 0; pointer-events: none; }
+
+.emojis-flotantes span {
+    position: absolute;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 2.4rem;
+    line-height: 1;
+    opacity: 0.6;
+    animation: flotar 6s ease-in-out infinite;
+}
+
+
+.emojis-flotantes span:nth-child(1) { left: 1.5%;  top: 12%; }
+.emojis-flotantes span:nth-child(2) { left: 4%;    top: 44%; animation-delay: -1s; }
+.emojis-flotantes span:nth-child(3) { left: 1.5%;  top: 76%; animation-delay: -2s; }
+.emojis-flotantes span:nth-child(4) { right: 1.5%; top: 14%; animation-delay: -3s; }
+.emojis-flotantes span:nth-child(5) { right: 4%;   top: 46%; animation-delay: -4s; }
+.emojis-flotantes span:nth-child(6) { right: 1.5%; top: 78%; animation-delay: -5s; }
+
+/* En pantallas chicas taparían el texto, así que se ocultan */
+@media (max-width: 1200px) {
+    .emojis-flotantes { display: none; }
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+}
+
+
+main {
+    width: min(1150px, 100% - 2rem);
+    margin: 0 auto;
+    padding: 2.5rem 0 1rem;
+}
+
+.intro {
+    max-width: 50rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+}
+
+.titulo, .reflexion h2, .video h2 {
+    font-size: 1.9rem;
+    margin-bottom: 0.8rem;
+}
+
+.intro p { margin: 0 0 1rem; }
+
+.reflexion {
+    max-width: 50rem;
+    margin: 0 auto 2rem;
+    text-align: center;
+    scroll-margin-top: 1rem;
+}
+
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;     }
+
+.tarjeta {
+    --acento: var(--celeste);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-top: 6px solid var(--acento);
+    border-radius: 8px;
+}
+
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta-alcohol   { --acento: var(--amarillo); }
+.tarjeta-tabaco    { --acento: var(--celeste); }
+.tarjeta-fentanilo { --acento: var(--rojo); }
+
+.tarjeta h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+}
+
+.tarjeta p,
+.tarjeta li {
+    font-size: var(--tam-texto);
+    line-height: 1.6;
+}
+
+.tarjeta > p { margin: 0 0 0.8rem; }
+
+.tarjeta h4 {
+    margin: 0.9rem 0 0.4rem;
+    font-size: var(--tam-texto);
+    font-weight: 700;
+    color: var(--azul);
+}
+
+.tarjeta ul { margin: 0; padding-left: 1.2rem; }
+.tarjeta li { margin-bottom: 0.3rem; }
+.tarjeta li::marker { color: var(--acento); }
+#tipos,
+.seccion-extra {
+    margin-top: 3.5rem;
+    scroll-margin-top: 1rem;
+}
+
+
+.tarjeta:nth-child(3n+1) { --acento: var(--amarillo); }
+.tarjeta:nth-child(3n+2) { --acento: var(--celeste); }
+.tarjeta:nth-child(3n)   { --acento: var(--rojo); }
+
+
+.reflexion.mensaje-final { margin-top: 3.5rem; }
+.reflexion .boton { margin-top: 1rem; }
+
+
+.video { max-width:50rem; margin:3.5rem auto 1rem; text-align:center; }
+.video video { display:block; width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; }
+.fuente { max-width:50rem; margin:.8rem auto 0; }
+
+footer {
+    margin-top: 3rem;
+    padding: 1.3rem 1rem;
+    text-align: center;
+    background: var(--azul-oscuro);
+    color: #dbe6f0;
+}
+
+footer p { margin: 0; }
+
+
+@media (max-width: 900px) {
+    .contenedor { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .encabezado { justify-content: center; padding: 0.8rem 1rem; }
+    .menu { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .emojis-flotantes span { animation: none; }
+}
+
+
+
+
+.titulo { text-align: center;
+}
+.menupg{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    text-align: center;
+    justify-content: center;
+}
+
+.menupg a {
+    padding: 0.85rem;
+    border-radius: 999px;
+    color: #184267;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s, color 0.2s;
+    
+}
+
+.menupg a:hover {
+    background: #163a5a;
+  
+}
+
+.menupg a.activo {
+    background-color: rgb(24, 87, 174);
+    color: #000000;
+   
+}
+
+.cecyto {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: #e0f7fa;
+  border: 2px solid #0e6b86;
+  padding: 20px;
+  margin: 30px auto;
+  max-width: 800px;
+  border-radius: 15px;
+}
+
+.portada-cecyto {
+  width: 100%;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0;
+  overflow: visible;
+  text-align: center;
+  overflow: visible;
+}
+
+.portada-cecyto img {
+  width: 100%;
+  max-width: 700px;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block;
+  margin: 0 auto;
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+
+}
+
+.portada-cecyto img:hover{
+    transform: scale(1.08) translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+}
+.cecyto:hover {
+    transform: translateY(-10px);
+}
+
+.sabias-que {
+  text-align: center;
+  width: 100%;
+  margin: 30px auto 10px;
+  color: #000000;
+}
+.sabias-que + p {
+  text-align: center;
+}
