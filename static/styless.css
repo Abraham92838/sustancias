@@ -371,3 +371,24 @@ footer p + p { margin-top: 0.4rem; }
 /* Títulos largos de la portada: se parten en dos líneas y no tocan los emojis */
 .portada-texto { max-width: 62rem; margin: 0 auto; }
 .portada h1 { text-wrap: balance; }
+
+@media (max-width: 640px) {
+    .encabezado {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        padding: 0.8rem 1rem;
+    }
+
+    .logo { text-align: center; }
+    .menu { width: 100%; justify-content: center; }
+    .menu a { padding: 0.4rem 0.55rem; font-size: 0.9rem; }
+    main { padding: 1.5rem 1rem; }
+    .contenedor, .contenedor.cuatro { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .tarjeta { min-width: 0; padding: 1rem; }
+    .portada { background-attachment: scroll; padding: 3rem 1rem; }
+    .video { width: calc(100% - 2rem); }
+    .video video, img { max-width: 100%; height: auto; }
+    footer { overflow-wrap: anywhere; }
+}
